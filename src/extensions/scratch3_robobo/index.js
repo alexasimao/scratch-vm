@@ -18,6 +18,7 @@ class Scratch3Robobo {
     getInfo() {
         return {
             id: this.extensionId,
+            //TO DO: changing Name changes the title on the side and above the blocks without breaking blocks
             name: 'Robobo',
             blocks: [
                 {
@@ -524,6 +525,26 @@ class Scratch3Robobo {
                     }
                 },
                 {
+                    // Functions the same as the previous block except no dropdown so can use
+                    // with variables
+                    // "" is treated as "any" b/c otherwise it would pull the values for "no object detected"
+                    opcode: 'readDetectedObjectOpen',
+                    text: 'Read [OBJECT] object [PROPERTY]',
+                    blockType: BlockType.REPORTER,
+                    arguments: {
+                        OBJECT: {
+                            type: ArgumentType.STRING,
+                            defaultValue: 'my var',
+                        },
+                        PROPERTY: {
+                            type: ArgumentType.STRING,
+                            defaultValue: 'x',
+                            menu: 'detectedobjectmenu'
+                        }
+                    }
+
+                },
+                {
                   opcode: 'startObjectDetection',
                   text: 'Activate object recognition',
                   blockType: BlockType.COMMAND,
@@ -683,13 +704,10 @@ class Scratch3Robobo {
                     'id', 'x', 'y', 'size'
                 ],
                 objectmenu: [
-                    // TODO: right now only contains objects found in sim
-                    // is robobo capital or no??? - I think no
-                    'apple','orange', 'bottle', 'cup', 'dog', 'book', 'person', 'robobo', 'any'
+                    // TODO: make sure it's up to date with sim
+                    'apple','orange', 'bottle', 'cup', 'bowl', 'dog', 'book', 'person', 'robobo', 'most confident', 'biggest', 'most relevant', 'any'
                 ],
                 detectedobjectmenu: [
-                    // TODO: Right now I have all the same attributes as in Python
-                    // maybe don't need confidence?
                     'x', 'y', 'size', 'confidence', 'label'
                 ],
 
@@ -765,12 +783,39 @@ class Scratch3Robobo {
     // TODO: move these to where they should actually go in stack
     // TODO: Add proper docstrings
     readDetectedObject(args, util) {
-        const { OBJECT, PROPERTY } = args;
-        //return this.remote.readDetectedObject();
+        //TODO: clean up the special cases!!!
+        // and change this "let" back to "const" if I move stuff to backend
+        let { OBJECT, PROPERTY } = args;
+        //'most confident', 'biggest', 'most relevant'
+        if (OBJECT == 'most confident') {
+            OBJECT = this.remote.findObjectByMetric(this.remote.compConfidence)['label']
+        }
+        else if (OBJECT == 'biggest') {
+            OBJECT = this.remote.findObjectByMetric(this.remote.compSize)['label']
+        }
+        else if (OBJECT == 'most relevant') {
+            OBJECT = this.remote.findObjectByMetric(this.remote.compRelevance)['label']
+        };
+
+        return this.getDetectedObjectProperties(OBJECT, PROPERTY)
+    }
+
+    readDetectedObjectOpen(args, util) {
+        let { OBJECT, PROPERTY } = args;
+        OBJECT = OBJECT.toLowerCase()
+        return this.getDetectedObjectProperties(OBJECT, PROPERTY)
+    }
+
+    getDetectedObjectProperties(OBJECT, PROPERTY) {
+        // helper function for the two read object fncns
         switch (PROPERTY) {
             case 'label':
                 return this.remote.getObjectLabel(OBJECT);
+
+                // Test functions
                 //return this.remote.readDetectedObject()
+                //return this.remote.readObjectList();
+                //return this.remote.readObjectDict();
             case 'x':
                 return this.remote.getObjectCoord(OBJECT, PROPERTY);
             case 'y':
@@ -780,8 +825,8 @@ class Scratch3Robobo {
             case 'confidence':
                 return this.remote.getObjectConfidence(OBJECT);
             default:
-                return this.remote.getObjectLabel(OBJECT);
-        }
+                return this.remote.getObjectCoord(OBJECT, 'x');
+        }        
     }
 
     startObjectDetection(args, util){

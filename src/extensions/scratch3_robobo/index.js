@@ -504,13 +504,9 @@ class Scratch3Robobo {
                 },
                 {
                     opcode: 'readDetectedObject',
-                    // TODO: Alternatively: Read [PROPERTY] of detected [OBJECT]
                     text: 'Read [OBJECT] object [PROPERTY]',
                     blockType: BlockType.REPORTER,
                     arguments: {
-                        // could get rid of the first menu entirely and just use 
-                        // 'any' as the default? but then might take too long to check
-                        // if (label = __) , get x    and x might be diff object already
                         OBJECT: {
                             type: ArgumentType.STRING,
                             // TODO: change default to 'bottle' once sim is fixed
@@ -641,8 +637,6 @@ class Scratch3Robobo {
                 {   // This block will only trigger if the label of an object
                     // is different from the label of the previous detected object
                     opcode: 'onNewObjectAppears',
-                    // TODO: Should I change the tet to "When an object appears" to make it
-                    // more similar to the QR code one?
                     text: 'When a new object appears',
                     blockType: BlockType.HAT,
                 },
@@ -755,7 +749,7 @@ class Scratch3Robobo {
             this.remote.registerCallback('onQR', () => { this.qrDetected = true; });
             this.remote.registerCallback('onQRAppear', () => { this.qrAppear = true; });
             this.remote.registerCallback('onQRDisappear', () => { this.qrDisappear = true; });
-            this.remote.registerCallback('onNewObject', () => { this.objectDetected = true; });
+            this.remote.registerCallback('onObject', () => { this.objectDetected = true; });
             this.remote.registerCallback('onObjectAppear', () => { this.objectAppear = true; });
             this.remote.connect();
 
@@ -850,14 +844,14 @@ class Scratch3Robobo {
             this.objectDetected = false;
             // but only return True if the detected object actually matches the target
             // or if any object is okay
-            if ((this.remote.getObjectLabel('any') == OBJECT) || (OBJECT == 'any')) {
+            if ((this.remote.getObjectConfidence(OBJECT) > 0) || (OBJECT == 'any')) {
                 return true;
             } else {
                 return false;
             }
         } else {
             return false;
-        }
+        } // Trigger as long as object is in frame
     } 
 
     onNewObjectAppears() {

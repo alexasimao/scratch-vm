@@ -1838,10 +1838,16 @@ Remote.prototype = {
       //empty object: id and label = "", everything else 0 (except timestamp), and no frame_id
       // python just works with "label", but maybe store ID just to be safe
 
+      //TO DO: with real robot, no blank message seems to be sent, it only freezes on previous dict
+      // Also, onObjectAppear does not work as well because tends to drop out of objects detected, maybe
+      // set a confidence threshold?
+      //TO DO: face sensor and color blob and QR resets w/ real robot, however fling and clap sensor do not reset
+
       this.currentObjectFrame = msg.value["frame_id"];
 
       // If no object currently detected, "frame_id" will not exist in msg
       // Must update statusmap right away, bc no new message sent until new object detected
+      // TODO: make sure this is true for real robot as well
       if (this.currentObjectFrame == undefined) {
         this.statusmap.set("objectlist", [msg])
         this.detectedObjectDict = {}
@@ -1852,23 +1858,35 @@ Remote.prototype = {
       else if (this.currentObjectFrame == this.lastObjectFrame) {
         this.detectedObjectList.push(msg);
         this.detectedObjectDict[msg.value["label"]] = msg.value;
+        // if an object appears which was not in previous frame, 
+        // trigger onObjectAppear callback
+        //TODO: maybe only trigger once a frame is done so don't repeatedly trigger on same object
+        // when there's multiple objects
+        if (!(msg.value["label"] in this.statusmap.get("objectdict"))){
+          this.callCallback("onObjectAppear");
+        };
       } else {
         // only update the statusmap once a frame is complete
         this.statusmap.set("objectlist", this.detectedObjectList);
         this.statusmap.set("objectdict", this.detectedObjectDict);
+        // call callbacks (TODO: only when not an empty object)
+        this.callCallback("onObject");
         // start new list and frame
         this.lastObjectFrame = this.currentObjectFrame;
         this.detectedObjectList = [msg]
         this.detectedObjectDict = {}
         this.detectedObjectDict[msg.value["label"]] = msg.value;
+        if (!(msg.value["label"] in this.statusmap.get("objectdict"))){
+          this.callCallback("onObjectAppear");
+        };
 
       } // TODO: delete objectlist and only use objectdict once done troubleshooting
 
 
-      // Only trigger onObjectAppears if the label ! = "" and is diff from the previous
-      if ((msg.value["label"] != this.statusmap.get("objectlabel")) && (msg.value["label"] != "")) {
-        this.callCallback("onObjectAppear")
-      };
+      // // Only trigger onObjectAppears if the label ! = "" and is diff from the previous
+      // if ((msg.value["label"] != this.statusmap.get("objectlabel")) && (msg.value["label"] != "")) {
+      //   this.callCallback("onObjectAppear")
+      // };
 
       this.statusmap.set("objectid", msg.value["id"]);
       this.statusmap.set("objectlabel", msg.value["label"]);
@@ -1894,7 +1912,6 @@ Remote.prototype = {
       // get a message
       // Answer: no message is sent if not currently seeing any object, but will send continuous
       // messages when detecting object even if properties have not changed
-      this.callCallback("onNewObject");
 
     }
 

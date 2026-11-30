@@ -1869,8 +1869,8 @@ Remote.prototype = {
         // only update the statusmap once a frame is complete
         this.statusmap.set("objectlist", this.detectedObjectList);
         this.statusmap.set("objectdict", this.detectedObjectDict);
-        // call callbacks (TODO: only when not an empty object)
-        this.callCallback("onObject");
+        // // call callbacks (TODO: only when not an empty object)
+        // this.callCallback("onObject");
         // start new list and frame
         this.lastObjectFrame = this.currentObjectFrame;
         this.detectedObjectList = [msg]

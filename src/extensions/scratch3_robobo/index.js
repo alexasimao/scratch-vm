@@ -333,12 +333,12 @@ class Scratch3Robobo {
                         },
                     }
                 },
-                {
-                    opcode: 'resetFaceSensor',
-                    text: 'Reset face sensor',
-                    blockType: BlockType.COMMAND,
+                // {
+                //     opcode: 'resetFaceSensor',
+                //     text: 'Reset face sensor',
+                //     blockType: BlockType.COMMAND,
 
-                },
+                // },
                 {
                     opcode: 'readClapCounter',
                     text: 'Read  clap counter',
@@ -386,12 +386,12 @@ class Scratch3Robobo {
 
                     }
                 },
-                {
-                    opcode: 'resetColorBlobs',
-                    text: 'Reset color blobs',
-                    blockType: BlockType.COMMAND,
+                // {
+                //     opcode: 'resetColorBlobs',
+                //     text: 'Reset color blobs',
+                //     blockType: BlockType.COMMAND,
 
-                },
+                // },
                 {
                     opcode: 'setColorBlobDetectionActive',
                     text: 'Set active blobs R:[RED], G:[GREEN], B:[BLUE], C:[CUSTOM]',
@@ -496,12 +496,12 @@ class Scratch3Robobo {
 
                     }
                 },
-                {
-                    opcode: 'resetQR',
-                    text: 'Reset QR',
-                    blockType: BlockType.COMMAND,
+                // {
+                //     opcode: 'resetQR',
+                //     text: 'Reset QR',
+                //     blockType: BlockType.COMMAND,
 
-                },
+                // },
                 {
                     opcode: 'readDetectedObject',
                     text: 'Read [OBJECT] object [PROPERTY]',
@@ -620,20 +620,20 @@ class Scratch3Robobo {
                     text: 'When a QR code disappears',
                     blockType: BlockType.HAT,
                 },
-                {
-                    opcode: 'onObjectDetected',
-                    // Todo: is the text too wordy?
-                    // Right now, this continually triggers when any object is detected
-                    text: 'When [OBJECT] object is detected',
-                    blockType: BlockType.HAT,
-                    arguments: {
-                        OBJECT: {
-                            type: ArgumentType.STRING,
-                            defaultValue: 'apple',
-                            menu: 'objectmenu',
-                        }
-                    }
-                },
+                // {
+                //     opcode: 'onObjectDetected',
+                //     // Todo: is the text too wordy?
+                //     // Right now, this continually triggers when any object is detected
+                //     text: 'When [OBJECT] object is detected',
+                //     blockType: BlockType.HAT,
+                //     arguments: {
+                //         OBJECT: {
+                //             type: ArgumentType.STRING,
+                //             defaultValue: 'apple',
+                //             menu: 'objectmenu',
+                //         }
+                //     }
+                // },
                 {   // This block will only trigger if the label of an object
                     // is different from the label of the previous detected object
                     opcode: 'onNewObjectAppears',
@@ -749,7 +749,7 @@ class Scratch3Robobo {
             this.remote.registerCallback('onQR', () => { this.qrDetected = true; });
             this.remote.registerCallback('onQRAppear', () => { this.qrAppear = true; });
             this.remote.registerCallback('onQRDisappear', () => { this.qrDisappear = true; });
-            this.remote.registerCallback('onObject', () => { this.objectDetected = true; });
+            // this.remote.registerCallback('onObject', () => { this.objectDetected = true; });
             this.remote.registerCallback('onObjectAppear', () => { this.objectAppear = true; });
             this.remote.connect();
 
@@ -833,26 +833,26 @@ class Scratch3Robobo {
 
     }
 
-    onObjectDetected(args) {
-        // TODO: it's kind of messy that I have filtering here for this block but 
-        // filtering in remotelib for readDetectedObject (also having to use 'any' to read
-        // the current label stored in statusmap); should I make the blocks more constent?
-        const { OBJECT } = args;
+    // onObjectDetected(args) {
+    //     // TODO: it's kind of messy that I have filtering here for this block but 
+    //     // filtering in remotelib for readDetectedObject (also having to use 'any' to read
+    //     // the current label stored in statusmap); should I make the blocks more constent?
+    //     const { OBJECT } = args;
 
-        if (this.objectDetected) {
-            // always reset the object detection
-            this.objectDetected = false;
-            // but only return True if the detected object actually matches the target
-            // or if any object is okay
-            if ((this.remote.getObjectConfidence(OBJECT) > 0) || (OBJECT == 'any')) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return false;
-        } // Trigger as long as object is in frame
-    } 
+    //     if (this.objectDetected) {
+    //         // always reset the object detection
+    //         this.objectDetected = false;
+    //         // but only return True if the detected object actually matches the target
+    //         // or if any object is okay
+    //         if ((this.remote.getObjectConfidence(OBJECT) > 0) || (OBJECT == 'any')) {
+    //             return true;
+    //         } else {
+    //             return false;
+    //         }
+    //     } else {
+    //         return false;
+    //     } // Trigger as long as object is in frame
+    // } 
 
     onNewObjectAppears() {
         if (this.objectAppear) {
@@ -1180,9 +1180,9 @@ class Scratch3Robobo {
      * After this function, and until a new face is detected, the face sensor
      * will return 0 as values for distance, x and y position.
      */
-    resetFaceSensor(args, util) {
-        this.remote.resetFaceSensor();
-    }
+    // resetFaceSensor(args, util) {
+    //     this.remote.resetFaceSensor();
+    // }
 
     /** Returns the number of claps registered since the last reset
      *
@@ -1251,9 +1251,9 @@ class Scratch3Robobo {
     *
     * @memberof Robobo
     */
-    resetColorBlobs() {
-        this.remote.resetBlobSensor();
-    }
+    // resetColorBlobs() {
+    //     this.remote.resetBlobSensor();
+    // }
     /**
      * Activates the individual tracking of each color. 
      * Warning: Color tracking is a computionally intensive task,
@@ -1379,9 +1379,9 @@ class Scratch3Robobo {
     *
     * @memberof Robobo
     */
-    resetQR() {
-        this.remote.resetQRSensor();
-    }
+    // resetQR() {
+    //     this.remote.resetQRSensor();
+    // }
 
     onClapDetected() {
         if (this.clapDetected) {

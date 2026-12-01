@@ -20,6 +20,28 @@ class Scratch3Robobo {
             id: this.extensionId,
             //TO DO: changing Name changes the title on the side and above the blocks without breaking blocks
             name: 'Robobo',
+
+            //TODO: change color with these attributes (IDK what color1 and color2 are tho)
+            // color1: '#FF8C1A', // Fill color 
+            // color2: '#DB6E00', // Fill color for droppable menu (darker than color1)
+            // color3: // Stroke color (Darkest color)
+
+            // To add an icon to the side of all blocks in the extension:
+            // blockIconURI: 'adfajsf',
+            // this will also add an icon to the side menu, unless otherwise specified with menuIconURI
+
+            // To add an icon to the left hand menu:
+            // menuIconURI: 'adfasdf',
+
+            //maybe also add docsURI? not sure what it does tho
+
+            // maybe could add func attribute and use global functions instead of opcodes/methods?
+
+            // // This adds the little exclaimation mark next to robobo header
+            // // but I don't know if I can actually change the content of the popup window
+            // TODO: look at connectin-modal to see if can change?
+            // showStatusButton: true,
+
             blocks: [
                 {
                     opcode: 'baseActuationTitle',
@@ -520,26 +542,26 @@ class Scratch3Robobo {
                         }
                     }
                 },
-                {
-                    // Functions the same as the previous block except no dropdown so can use
-                    // with variables
-                    // "" is treated as "any" b/c otherwise it would pull the values for "no object detected"
-                    opcode: 'readDetectedObjectOpen',
-                    text: 'Read [OBJECT] object [PROPERTY]',
-                    blockType: BlockType.REPORTER,
-                    arguments: {
-                        OBJECT: {
-                            type: ArgumentType.STRING,
-                            defaultValue: 'my var',
-                        },
-                        PROPERTY: {
-                            type: ArgumentType.STRING,
-                            defaultValue: 'x',
-                            menu: 'detectedobjectmenu'
-                        }
-                    }
+                // {
+                //     // Functions the same as the previous block except no dropdown so can use
+                //     // with variables
+                //     // "" is treated as "any" b/c otherwise it would pull the values for "no object detected"
+                //     opcode: 'readDetectedObjectOpen',
+                //     text: 'Read [OBJECT] object [PROPERTY]',
+                //     blockType: BlockType.REPORTER,
+                //     arguments: {
+                //         OBJECT: {
+                //             type: ArgumentType.STRING,
+                //             defaultValue: 'my var',
+                //         },
+                //         PROPERTY: {
+                //             type: ArgumentType.STRING,
+                //             defaultValue: 'x',
+                //             menu: 'detectedobjectmenu'
+                //         }
+                //     }
 
-                },
+                // },
                 {
                   opcode: 'startObjectDetection',
                   text: 'Activate object recognition',
@@ -697,10 +719,14 @@ class Scratch3Robobo {
                 qrmenu: [
                     'id', 'x', 'y', 'size'
                 ],
-                objectmenu: [
-                    // TODO: make sure it's up to date with sim
-                    'apple','orange', 'bottle', 'cup', 'bowl', 'dog', 'book', 'person', 'robobo', 'most confident', 'biggest', 'most relevant', 'any'
-                ],
+                // objectmenu: [
+                //     // TODO: make sure it's up to date with sim
+                //     'apple','orange', 'bottle', 'cup', 'bowl', 'dog', 'book', 'person', 'robobo', 'most confident', 'biggest', 'most relevant', 'any'
+                // ],
+                objectmenu: {
+                    acceptReporters: true,
+                    items: ['apple','orange', 'bottle', 'cup', 'bowl', 'dog', 'book', 'person', 'robobo', 'most confident', 'biggest', 'most relevant', 'any']
+                },
                 detectedobjectmenu: [
                     'x', 'y', 'size', 'confidence', 'label'
                 ],
@@ -794,11 +820,11 @@ class Scratch3Robobo {
         return this.getDetectedObjectProperties(OBJECT, PROPERTY)
     }
 
-    readDetectedObjectOpen(args, util) {
-        let { OBJECT, PROPERTY } = args;
-        OBJECT = OBJECT.toLowerCase()
-        return this.getDetectedObjectProperties(OBJECT, PROPERTY)
-    }
+    // readDetectedObjectOpen(args, util) {
+    //     let { OBJECT, PROPERTY } = args;
+    //     OBJECT = OBJECT.toLowerCase()
+    //     return this.getDetectedObjectProperties(OBJECT, PROPERTY)
+    // }
 
     getDetectedObjectProperties(OBJECT, PROPERTY) {
         // helper function for the two read object fncns

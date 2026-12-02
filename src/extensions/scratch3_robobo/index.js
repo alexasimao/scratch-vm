@@ -7,6 +7,9 @@ const Runtime = require('../../engine/runtime');
 /** para prueba */
 const MathUtil = require('../../util/math-util');
 
+// SVG of the Robobo logo to be displayed on the left hand menu, encoded as a URI
+const RoboboIconURI = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjxzdmcKICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIgogICB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiCiAgIHhtbG5zOnN2Zz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgaWQ9InN2ZzgiCiAgIHZlcnNpb249IjEuMSIKICAgdmlld0JveD0iMCAwIDUuMjkxNjY2OSA1LjI5MTY2NjciCiAgIGhlaWdodD0iMjAiCiAgIHdpZHRoPSIyMCI+CiAgPGRlZnMKICAgICBpZD0iZGVmczIiPgogICAgPGNsaXBQYXRoCiAgICAgICBjbGlwUGF0aFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIKICAgICAgIGlkPSJjbGlwUGF0aDQ1MjAiPgogICAgICA8cGF0aAogICAgICAgICBkPSJNIDE2LDE2IEggNTk1IFYgNzA3IEggMTYgWiIKICAgICAgICAgaWQ9InBhdGg0NTE4IiAvPgogICAgPC9jbGlwUGF0aD4KICAgIDxjbGlwUGF0aAogICAgICAgY2xpcFBhdGhVbml0cz0idXNlclNwYWNlT25Vc2UiCiAgICAgICBpZD0iY2xpcFBhdGg0NjI2Ij4KICAgICAgPHBhdGgKICAgICAgICAgZD0iTSAxNiwxNiBIIDU5NSBWIDcwNyBIIDE2IFoiCiAgICAgICAgIGlkPSJwYXRoNDYyNCIgLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxtZXRhZGF0YQogICAgIGlkPSJtZXRhZGF0YTUiPgogICAgPHJkZjpSREY+CiAgICAgIDxjYzpXb3JrCiAgICAgICAgIHJkZjphYm91dD0iIj4KICAgICAgICA8ZGM6Zm9ybWF0PmltYWdlL3N2Zyt4bWw8L2RjOmZvcm1hdD4KICAgICAgICA8ZGM6dHlwZQogICAgICAgICAgIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiIC8+CiAgICAgICAgPGRjOnRpdGxlPjwvZGM6dGl0bGU+CiAgICAgIDwvY2M6V29yaz4KICAgIDwvcmRmOlJERj4KICA8L21ldGFkYXRhPgogIDxnCiAgICAgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQwMi44NzYwOSwtMzI3LjI4Njk5KSIKICAgICBpZD0ibGF5ZXIxIj4KICAgIDxnCiAgICAgICBpZD0iZzQ1MTIiCiAgICAgICB0cmFuc2Zvcm09Im1hdHJpeCgwLjM1Mjc3Nzc3LDAsMCwtMC4zNTI3Nzc3NywyMjguNjI1Miw0MzIuMDg5MykiPgogICAgICA8ZwogICAgICAgICBpZD0iZzQ2MjAiPgogICAgICAgIDxnCiAgICAgICAgICAgaWQ9Imc0NjIyIgogICAgICAgICAgIGNsaXAtcGF0aD0idXJsKCNjbGlwUGF0aDQ2MjYpIj4KICAgICAgICAgIDxnCiAgICAgICAgICAgICBpZD0iZzQ2MjgiCiAgICAgICAgICAgICB0cmFuc2Zvcm09InNjYWxlKDAuMTIpIiAvPgogICAgICAgIDwvZz4KICAgICAgPC9nPgogICAgICA8ZwogICAgICAgICB0cmFuc2Zvcm09Im1hdHJpeCgwLjA5MDg0MzY1LDAsMCwwLjA5MDg0MzY1LDQ1Mi4xNTA0MSwyNTYuNzM3MikiCiAgICAgICAgIGlkPSJnMzQiPgogICAgICAgIDxwYXRoCiAgICAgICAgICAgc3R5bGU9Im9wYWNpdHk6MTt2ZWN0b3ItZWZmZWN0Om5vbmU7ZmlsbDojMTRhNmZmO2ZpbGwtb3BhY2l0eToxO3N0cm9rZTpub25lO3N0cm9rZS13aWR0aDowLjMwODQwODE3O3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDo0O3N0cm9rZS1kYXNoYXJyYXk6bm9uZTtzdHJva2UtZGFzaG9mZnNldDowO3N0cm9rZS1vcGFjaXR5OjE7bWFya2VyOm5vbmUiCiAgICAgICAgICAgZD0ibSA1NDYuMjI3MzgsMzgyLjg5Mzc4IGMgLTEuMTYzNjIsMCAtMi4zMTM4MiwtMC4wNTU1IC0zLjQ1Njk3LC0wLjEzNjIgbCA5LjUzMzE3LC0zNi44NDM3NSBjIDEuMTY0MzgsLTQuNDk5NCAtMS4wMjQyLC05LjE5MjUzIC01LjIxOTI1LC0xMS4xOTI4NSAtNC44Mzg5MiwtMi4zMDczOCAtMTAuNjMxNTUsLTAuMjU2NTggLTEyLjkzODkyLDQuNTgxOTcgbCAtMTYuMzgyODUsMzQuMzU3OTUgYyAtMTIuMTU2NiwtOC44MjAxNSAtMjAuMDY5NywtMjMuMTMyMSAtMjAuMDY5ODUsLTM5LjMwMDMgdiAtNDYuNTkyMjUgYyAwLC0xLjA3MTc1IDAuODcwMywtMS45NDA5MyAxLjk0MjQyLC0xLjk0MDkzIGggNDYuNTkwODMgYyAyNi44MDQ4NSwwIDQ4LjUzNDY3LDIxLjcyODg2IDQ4LjUzNDY3LDQ4LjUzMzE4IDAsMjYuODA0MzMgLTIxLjcyODg1LDQ4LjUzMzE4IC00OC41MzMyNSw0OC41MzMxOCB6IG0gOC4yOTgzOCwtNTcuNzQ3MDggYyA3LjUwNTI1LDAgMTMuNTg5MzIsLTYuMDg0MDcgMTMuNTg5MzIsLTEzLjU4OTMyIDAsLTcuNTA1MjUgLTYuMDg0MDcsLTEzLjU4OTMzIC0xMy41ODkzMiwtMTMuNTg5MzMgLTcuNTA1MjUsMCAtMTMuNTg5MjUsNi4wODQwOCAtMTMuNTg5MzMsMTMuNTg5MzMgLTEuNWUtNCw3LjUwNTI1IDYuMDg0MDgsMTMuNTg5MzIgMTMuNTg5MzMsMTMuNTg5MzIgeiIKICAgICAgICAgICBpZD0icGF0aDQ1OTAiIC8+CiAgICAgICAgPHBhdGgKICAgICAgICAgICBzdHlsZT0ib3BhY2l0eToxO3ZlY3Rvci1lZmZlY3Q6bm9uZTtmaWxsOiMxNGE2ZmY7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlOm5vbmU7c3Ryb2tlLXdpZHRoOjAuMzA4NDA4MTc7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjQ7c3Ryb2tlLWRhc2hhcnJheTpub25lO3N0cm9rZS1kYXNob2Zmc2V0OjA7c3Ryb2tlLW9wYWNpdHk6MTttYXJrZXI6bm9uZSIKICAgICAgICAgICBkPSJtIDUxNS4xNTM2OCw0MzcuMTc3OTUgYyAtMS40NDExMiwwIC0yLjkwNTU3LC0wLjE4MzMgLTQuMzY1MjIsLTAuNTYxIC05LjM0MTkzLC0yLjQxNzEgLTE0Ljk1NDcsLTExLjk0OTYgLTEyLjUzNzYsLTIxLjI5MTUyIDAuMjc5OTcsLTEuMDgyMSAwLjY2MjAyLC0yLjEzNiAxLjE0MjU1LC0zLjE0NDk4IGwgMTguMzY5MTUsLTM4LjUxOTU1IGMgNy4xMjI2LDUuMTY3NzMgMTUuNzAxODUsOC40NDEwMyAyNS4wMDc4NSw5LjA5NjY4IGwgLTEwLjY5MDQzLDQxLjMyMDM1IGMgLTIuMDM5MTcsNy44ODIzNSAtOS4xNDQzLDEzLjExMDYgLTE2LjkyNjMsMTMuMTAwMDIgeiIKICAgICAgICAgICBpZD0icGF0aDQ5MzMiIC8+CiAgICAgIDwvZz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=';
+
 class Scratch3Robobo {
     constructor(runtime) {
         this.runtime = runtime;
@@ -41,11 +44,13 @@ class Scratch3Robobo {
             // // but I don't know if I can actually change the content of the popup window
             // TODO: look at connectin-modal to see if can change?
             // showStatusButton: true,
-
+            menuIconURI: RoboboIconURI,
+    
             blocks: [
                 {
                     opcode: 'baseActuationTitle',
                     text: 'BASE ACTUATION BLOCKS',
+                    // TODO: If you change blocktype to an invalid one, it makes a hat block that can't attach anything to it
                     blockType: BlockType.HAT,
                     arguments: {
                     }
@@ -573,6 +578,7 @@ class Scratch3Robobo {
                     text: "Turn off object recognition",
                     blockType: BlockType.COMMAND,
                 },
+                '---',
                 {
                     opcode: 'onClapDetected',
                     text: 'When clap is detected',

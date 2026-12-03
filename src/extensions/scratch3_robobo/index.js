@@ -24,17 +24,16 @@ class Scratch3Robobo {
             //TO DO: changing Name changes the title on the side and above the blocks without breaking blocks
             name: 'Robobo',
 
-            //TODO: change color with these attributes (IDK what color1 and color2 are tho)
-            // color1: '#FF8C1A', // Fill color 
-            // color2: '#DB6E00', // Fill color for droppable menu (darker than color1)
+            // All three colors should have the same hue but decreasing brightness!
+            // If only color1 is specified, color2 and color3 will be picked automatically
+            color1: '#5A73F2', // Fill color 
+            color2: '#4C61CD', // Fill color for droppable menu (darker than color1)
             // color3: // Stroke color (Darkest color)
 
             // To add an icon to the side of all blocks in the extension:
             // blockIconURI: 'adfajsf',
             // this will also add an icon to the side menu, unless otherwise specified with menuIconURI
 
-            // To add an icon to the left hand menu:
-            // menuIconURI: 'adfasdf',
 
             //maybe also add docsURI? not sure what it does tho
 
@@ -44,6 +43,7 @@ class Scratch3Robobo {
             // // but I don't know if I can actually change the content of the popup window
             // TODO: look at connectin-modal to see if can change?
             // showStatusButton: true,
+            // Add an icon to the left hand menu
             menuIconURI: RoboboIconURI,
     
             blocks: [
